@@ -1,0 +1,24 @@
+{
+  "name": "canteen-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CSC13114 IA#5 starter: the canteen assistant of the LLM and operations lectures, with an eval harness for its rules assistant. Fictional data.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "ask": "node --env-file-if-exists=.env src/ask.mjs",
+    "rules": "node --env-file-if-exists=.env src/rag.mjs",
+    "order": "node --env-file-if-exists=.env src/agent.mjs data/requests.jsonl",
+    "serve": "node --env-file-if-exists=.env src/server.mjs",
+    "gate-demo": "node src/gate-demo.mjs",
+    "load": "node ops/load.mjs",
+    "report": "node ops/report.mjs",
+    "slo": "node ops/slo.mjs",
+    "timeline": "node ops/timeline.mjs",
+    "eval": "node --env-file-if-exists=.env eval/run.mjs",
+    "eval:report": "node eval/report.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
