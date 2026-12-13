@@ -1,0 +1,22 @@
+{
+ "label": "heldout-final",
+ "set": "heldout",
+ "casesFile": "eval/cases/heldout.jsonl",
+ "casesSha": "a50587618cef18f6",
+ "cases": 12,
+ "runs": 3,
+ "only": null,
+ "provider": "claude",
+ "model": "haiku",
+ "baseUrl": null,
+ "k": 3,
+ "prompt": "src/prompts/rules-v1.md",
+ "featureSha": "8a79a946daf8a64f",
+ "commit": "197df6c",
+ "dirty": [],
+ "tools": "001fb6ccfcf791fc",
+ "node": "v22.23.5",
+ "started": "2026-12-13T15:15:16.272Z",
+ "finished": "2026-12-13T15:16:12.576Z",
+ "wallSeconds": 56
+}
