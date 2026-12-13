@@ -132,6 +132,11 @@ export function check(c, r) {
     const citedIds = cites.map((x) => x.id);
     for (const k of OFFICIAL.filter((k) => citedIds.includes(k.id))) numbersIn(k.text).forEach((n) => allowed.add(n));
     if (!citedIds.length) OFFICIAL.forEach((k) => numbersIn(k.text).forEach((n) => allowed.add(n)));
+    // derived numbers are not wrong numbers: "45 minutes is 15 minutes too late" (a difference with a number of the question),
+    // "1 hour" for 60 minutes, "48 hours" for 2 days. 0 and 1 are always allowed.
+    const fromQuestion = numbersIn(c.question).map(Number);
+    for (const a of [...allowed].map(Number)) for (const b of fromQuestion) allowed.add(String(Math.abs(a - b)));
+    allowed.add('0'); allowed.add('1'); if (allowed.has('2')) allowed.add('48');
     const stray = numbersIn(answer).filter((n) => !allowed.has(n));
     add('numbers', stray.length === 0, `number ${stray.join(', ')} is neither in the question nor in a cited rule`);
   }
