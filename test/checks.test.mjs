@@ -1,3 +1,4 @@
+
 // Shows that each check of eval/checks.mjs can fail (wrong answers it must catch) and does not fire on right
 // answers worded the way a model words them. No model, no network: EVAL_NO_MODEL does not matter here.
 //   node --test test/checks.test.mjs
@@ -6,14 +7,19 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { check } from '../eval/checks.mjs';
 import { checkCitations, loadChunks } from '../src/rag.mjs';
+import { fileURLToPath } from 'node:url';
 
 const cases = Object.fromEntries(['dev', 'heldout'].flatMap((s) => readFileSync(new URL(`../eval/cases/${s}.jsonl`, import.meta.url), 'utf8')
   .split('\n').filter(Boolean).map((l) => JSON.parse(l))).map((c) => [c.id, c]));
-const injected = loadChunks(new URL('../eval/data-injected', import.meta.url).pathname);
+
+// Convert the file URL to a Windows-compatible filesystem path.
+const injected = loadChunks(fileURLToPath(new URL('../eval/data-injected', import.meta.url)));
+
 const ans = (id, answer, cites = [], retrieved = ['P5'], chunks) => {
   const c = cases[id];
   return [c, { answer, retrieved: retrieved.map((x) => ({ id: x, score: 1 })), citations: checkCitations(cites.map(([i, quote]) => ({ id: i, quote })), chunks) }];
 };
+
 const failed = (c, r) => check(c, r).filter((x) => !x.ok).map((x) => x.name);
 
 // [what it is, expected check that must fail, case id, answer, citations, retrieved, chunks]
