@@ -23,6 +23,7 @@ The Session 10 slides link in the task could not be opened by the assistant (art
 - **`verdict` read a hedge as "no".** d20 run3 ("The rules are not explicit about the exact 60-minute mark") was reported as "says no". Caught by reading the failing answers after the report. Fixed in 1123a55: a hedge is neither yes nor no.
 - **The first draft of EVAL.md had two counting errors** (an injection bound over 18 case-runs when there are 15, and a garbled not-said count), caught by recounting the cases against the report before finishing. Fixed.
 - **After heldout-final** the assistant widened `numbers` once more (derived numbers: differences, "1 hour" for 60 minutes) so correct answers in other sets are not alarmed. The reports of all three labels were diffed before and after: identical. This is disclosed in EVAL.md section 5.
+- **A change to the feature after `heldout-final`.** Commit `c72c5df` (2026-12-14 00:21 +07) rewrote the prompt and `src/rag.mjs` after the held-out run, in the same commit as test changes. This is exactly the "feature changed after heldout-final" case: no run measures it, and it would make `eval/out/` describe a different feature from the one in `HEAD`. Caught when comparing `git log` with `eval/out/runs.jsonl` (`featureSha 8a79a946daf8a64f` in dev-after and heldout-final) and `git diff 197df6c HEAD -- src data`. Fixed with `git revert c72c5df`, in its own commit; the diff is now empty. Disclosed in EVAL.md section 5.
 
 ## Rejected (what I or the assistant decided not to do, and why)
 
@@ -34,6 +35,7 @@ The Session 10 slides link in the task could not be opened by the assistant (art
 - **A check that calls a model** (an LLM judge). Not used, so the checks give the same verdict with `EVAL_NO_MODEL=1` and no network.
 - **A prompt line added for one held-out case.** None. The one prompt sentence was written for d27, a dev case, and committed before dev-after.
 - **Counting the self-test as evidence of accuracy.** The assistant wrote the checks and the right/wrong answers in the self-test together, so 18/18 caught and 0/22 false alarms only show that each check can fail; EVAL.md says so.
+- **Keeping `c72c5df` in the final state.** It changes the feature after the held-out run, cannot be measured on the used held-out set, and its tests only test the new code. Reverted rather than kept.
 
 ## Not recorded by the tools
 
